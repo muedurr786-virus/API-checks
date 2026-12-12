@@ -1,0 +1,26 @@
+{
+  "defaults": { "timeout": 10, "retries": 1, "max_ms": 2000 },
+  "checks": [
+    {
+      "name": "Homepage",
+      "url": "https://example.com",
+      "expect_text": "Example Domain"
+    },
+    {
+      "name": "GitHub API root",
+      "url": "https://api.github.com",
+      "expect_status": 200,
+      "expect_json": { "current_user_url": "*" }
+    },
+    {
+      "name": "Create item (POST)",
+      "url": "https://api.example.com/items",
+      "method": "POST",
+      "headers": { "Authorization": "Bearer ${API_TOKEN}" },
+      "json": { "name": "healthcheck-probe" },
+      "expect_status": [200, 201],
+      "expect_json": { "data.id": "*", "status": "created" },
+      "max_ms": 1500
+    }
+  ]
+}
